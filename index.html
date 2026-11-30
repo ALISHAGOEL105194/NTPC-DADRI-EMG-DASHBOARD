@@ -289,7 +289,7 @@ body{background:var(--bg);color:var(--t);font-family:var(--sans);font-size:14px;
 
 <!-- STAGE BANNER -->
 <div class="stage-banner">
-  <div class="stg stg1">⚡ STAGE 1 — Units 1–4 (210 MW) &nbsp;·&nbsp; SOx: 600 · PM: 100 · NOx: 600 mg/Nm³</div>
+  <div class="stg stg1">⚡ STAGE 1 — Units 1–4 (210 MW) &nbsp;·&nbsp; SOx: 600 · PM: 50 · NOx: 600 mg/Nm³</div>
   <div class="stg stg2">⚡ STAGE 2 — Units 5–6 (500 MW) &nbsp;·&nbsp; SOx: 200 · PM: 50 · NOx: 450 mg/Nm³</div>
 </div>
 
@@ -438,7 +438,7 @@ body{background:var(--bg);color:var(--t);font-family:var(--sans);font-size:14px;
 <!-- PM -->
 <div id="tab-pm" class="panel">
   <div class="cc">
-    <div class="ch"><div><div class="ct">PM — All Units (15-min, Yesterday)</div><div class="cs">Stage 1: 100 mg/Nm³ · Stage 2: 50 mg/Nm³ · Bands: &lt;50 / 50–65 / 65–100 / &gt;100</div></div><div class="leg" id="pm-leg"></div></div>
+    <div class="ch"><div><div class="ct">PM — All Units (15-min, Yesterday)</div><div class="cs">Norm: 50 mg/Nm³ (all units) · Bands: &lt;50 / 50–65 / 65–100 / &gt;100</div></div><div class="leg" id="pm-leg"></div></div>
     <div style="position:relative;height:240px"><canvas id="pmTrendC"></canvas></div>
   </div>
   <div class="cc"><div class="ct" style="margin-bottom:10px">Daily statistics</div><table class="tbl" id="pmS"></table></div>
@@ -582,7 +582,7 @@ body{background:var(--bg);color:var(--t);font-family:var(--sans);font-size:14px;
   <div style="background:#fffbf0;border:1px solid #fed7aa;border-radius:10px;padding:14px 16px;margin-bottom:14px;">
     <div style="font-size:12px;font-family:var(--mono);color:#c07c0a;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px;">
       <span style="background:#c07c0a;color:#fff;padding:2px 9px;border-radius:4px;font-size:10px">PM</span>
-      Exceedance Analysis — Yesterday's data · Bands: &lt;50 / 50–65 / 65–100 / &gt;100 mg/Nm³
+      Exceedance Analysis — Yesterday's data · CPCB limit: 50 mg/Nm³ (all units)
     </div>
     <div id="al-pm"></div>
   </div>
@@ -1141,7 +1141,7 @@ const UCA=['rgba(37,99,235,0.10)','rgba(46,158,91,0.10)','rgba(192,124,10,0.10)'
 const UCAP=[210,210,210,210,500,500];
 const STAGE=['STG1','STG1','STG1','STG1','STG2','STG2'];
 const SOX_LIM=[600,600,600,600,200,200];
-const PM_LIM =[100,100,100,100, 50, 50];
+const PM_LIM =[50,50,50,50, 50, 50];
 const NOX_LIM=[600,600,600,600,450,450];
 const PM_BANDS=[
   {lbl:'<50',  min:0,  max:50,  col:'#2e9e5b',ca:'rgba(46,158,91,0.55)'},
@@ -1425,7 +1425,7 @@ function pmBandCount(vals){return PM_BANDS.map(b=>vals.filter(v=>!isNA(v)&&v>=b.
 
 function buildPmCharts(){
   if(!LBL.length)return;
-  trendChart('pmTrendC','pm',[100,50]);
+trendChart('pmTrendC','pm',PM_LIM);
   buildLeg('pm-leg',[0,1,2,3,4,5]);
   statTbl('pmS','pm',PM_LIM);
   dc('pmBandC');
@@ -1452,7 +1452,7 @@ function buildPmScatter(u){
     const pts=units.flatMap(i=>D.pm[i].map((v,j)=>(!isNA(v)&&v>=b.min&&v<b.max&&!isNA(D.load[i][j]))?{x:D.load[i][j],y:v}:null).filter(Boolean));
     if(pts.length) ds.push({label:b.lbl,data:pts,backgroundColor:b.ca,pointRadius:u===-1?2:3,pointHoverRadius:5});
   });
-  [{y:100,col:'rgba(232,85,85,0.45)'},{y:65,col:'rgba(240,168,74,0.4)'},{y:50,col:'rgba(76,175,125,0.4)'}].forEach(r=>{
+  [{y:50,col:'rgba(232,85,85,0.55)'}].forEach(r=>{
     ds.push({type:'line',data:[{x:50,y:r.y},{x:510,y:r.y}],borderColor:r.col,borderWidth:1.2,borderDash:[4,3],pointRadius:0,fill:false,label:''});
   });
   CH.pmScatC=new Chart(document.getElementById('pmScatC'),{type:'scatter',data:{datasets:ds},
@@ -4908,7 +4908,7 @@ async function hvAlerts(body, from, to){
   const d = await hvLoad15(body, from, to); if(!d || HV.view !== 'alerts') return;
   if(!d.lab.length){ body.innerHTML = '<div class="cc" style="color:#8a94a6;font-style:italic">No 15-minute data in this range yet.</div>'; return; }
   const f = hvSel(), pars = f.p === 'all' ? ['sox', 'pm', 'nox'] : [f.p], units = f.u === 'all' ? [0, 1, 2, 3, 4, 5] : [+f.u];
-  const idx = {sox: 2, pm: 3, nox: 4}, L = {sox: SOX_LIM, pm: PM_LIM, nox: NOX_LIM}, total = d.lab.length;
+  const idx = {sox: 2, pm: 3, nox: 4}, L = {sox: SOX_LIM, pm: ALT_LIM.pm, nox: NOX_LIM}, total = d.lab.length;
   const skin = {sox: ['#fff5f5', '#fecaca', '#d63031'], pm: ['#fffbf0', '#fed7aa', '#c07c0a'], nox: ['#faf5ff', '#e9d5ff', '#7c3aed']};
   const days = hvDays(from, to), dayOf = t => Math.floor(t / 86400000) - Math.floor(from / 86400000);
   const ST = {}, perDay = {};
