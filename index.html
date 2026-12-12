@@ -295,7 +295,7 @@ body{background:var(--bg);color:var(--t);font-family:var(--sans);font-size:14px;
 
 <!-- TABS -->
 <div class="tabs">
-  <button class="tab active" data-tab="overview" onclick="sw('overview',this)">Overview</button>
+  <button class="tab active" data-tab="overview" onclick="sw('overview',this)">Live Data</button>
   <button class="tab" data-tab="sox" onclick="sw('sox',this)">SOx</button>
   <button class="tab" data-tab="pm" onclick="sw('pm',this)">PM Analysis</button>
   <button class="tab" data-tab="nox" onclick="sw('nox',this)">NOx</button>
@@ -314,7 +314,7 @@ body{background:var(--bg);color:var(--t);font-family:var(--sans);font-size:14px;
 <!-- OVERVIEW -->
 <div id="tab-overview" class="panel active">
   <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;align-items:center;">
-    <div class="yday-badge">📅 OVERVIEW — <span id="ov-live-label">Latest reading</span> &nbsp;<span id="ov-live-time" style="font-weight:600"></span></div>
+    <div class="yday-badge">📅 Live Data — <span id="ov-live-label">Latest reading</span> &nbsp;<span id="ov-live-time" style="font-weight:600"></span></div>
     <div class="yday-badge" style="background:rgba(37,99,235,0.08);border-color:rgba(37,99,235,0.25);color:#2563eb;">📊 ANALYSIS TABS — <span id="yday-date">Yesterday's data</span></div>
   </div>
   <div class="aug6" id="ov-cards">
@@ -1108,7 +1108,7 @@ function doGet(e) {
 <!-- Mobile Quick Nav -->
 <div id="mob-nav" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #d0d5e0;padding:6px 0;z-index:200;box-shadow:0 -2px 8px rgba(0,0,0,0.1);">
   <div style="display:flex;justify-content:space-around;">
-    <button onclick="sw('overview',document.querySelector('[data-tab=overview]'))" style="background:none;border:none;font-size:10px;color:#4a5568;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;min-width:48px;"><span style="font-size:18px">📊</span>Overview</button>
+    <button onclick="sw('overview',document.querySelector('[data-tab=overview]'))" style="background:none;border:none;font-size:10px;color:#4a5568;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;min-width:48px;"><span style="font-size:18px">📊</span>Live Data</button>
     <button onclick="sw('sox',document.querySelector('[data-tab=sox]'))"      style="background:none;border:none;font-size:10px;color:#4a5568;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;min-width:48px;"><span style="font-size:18px">🔴</span>SOx</button>
     <button onclick="sw('pm',document.querySelector('[data-tab=pm]'))"        style="background:none;border:none;font-size:10px;color:#4a5568;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;min-width:48px;"><span style="font-size:18px">🟡</span>PM</button>
     <button onclick="sw('nox',document.querySelector('[data-tab=nox]'))"      style="background:none;border:none;font-size:10px;color:#4a5568;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;min-width:48px;"><span style="font-size:18px">🟣</span>NOx</button>
